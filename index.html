@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ramadan – Fajr & Maghrib</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; padding:20px; background:#0b3d2e; color:white; }
+button { padding:10px; border-radius:8px; border:none; background:#f4c430; font-weight:bold; }
+.card { background:white; color:black; padding:15px; border-radius:12px; margin-top:15px; }
+</style>
+</head>
+<body>
+
+<h2>🌙 Ramadan App</h2>
+<p id="location">Location not set</p>
+
+<button onclick="getLocation()">Use My Location</button>
+
+<div class="card">
+<h3 id="fajr"></h3>
+<h3 id="maghrib"></h3>
+</div>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else {
+    alert("Geolocation not supported");
+  }
+}
+
+function showPosition(position) {
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+
+  document.getElementById("location").innerHTML =
+    "Lat: " + lat.toFixed(4) + " | Lon: " + lon.toFixed(4);
+
+  fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=3`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("fajr").innerHTML =
+        "Fajr: " + data.data.timings.Fajr;
+
+      document.getElementById("maghrib").innerHTML =
+        "Maghrib: " + data.data.timings.Maghrib;
+    });
+}
+</script>
+
+</body>
+</html>
