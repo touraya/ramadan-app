@@ -1,2 +1,0 @@
-# ramadan-app
-ramadan-app
